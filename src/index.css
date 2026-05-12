@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: #ffffff;
+    --color-foreground: #10231d;
+    --color-card: #ffffff;
+    --color-card-foreground: #10231d;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #10231d;
+    --color-primary: #1d6f5a;
+    --color-primary-foreground: #f4fbf8;
+    --color-secondary: #e8f2ee;
+    --color-secondary-foreground: #17362d;
+    --color-muted: #f3f7f5;
+    --color-muted-foreground: #48635a;
+    --color-accent: #d8e9e2;
+    --color-accent-foreground: #17362d;
+    --color-destructive: #a63f3f;
+    --color-destructive-foreground: #fff7f7;
+    --color-border: #c8d8d1;
+    --color-input: #d5e2dc;
+    --color-ring: #1d6f5a;
+    --color-surface: #f7faf8;
+    --color-highlight: #dff3d9;
+    --color-highlight-foreground: #17362d;
+    --color-success: #2f7d4b;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .section-shell {
+    @apply px-4 sm:px-8 py-16 md:py-20 lg:py-24;
+  }
+  .section-inner {
+    @apply mx-auto w-full max-w-8xl;
+  }
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: currentColor;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+}
